@@ -1,0 +1,13 @@
+{
+  "name": "soulsoothe-public-demo",
+  "private": true,
+  "type": "module",
+  "description": "Public visual demo of Soulsoothe: music shown as gentle touch on soles, a wristband and a headband.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check-boundary.mjs",
+    "verify": "npm test && npm run check",
+    "start": "python3 -m http.server 4173"
+  }
+}

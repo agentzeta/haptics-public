@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3f8">
+  <title>Soulsoothe: feel your music</title>
+  <meta name="description" content="Soulsoothe turns music into gentle touch. Watch soles, a wristband and a headband respond to sound in this visual demo.">
+  <meta property="og:title" content="Soulsoothe: feel your music">
+  <meta property="og:description" content="A visual demo of music becoming gentle, soothing touch.">
+  <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/app.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="./" aria-label="Soulsoothe home"><img src="brand/logo.svg" alt="Soulsoothe" width="276" height="64"></a>
+    <a class="top-link" href="#demo">Try the demo</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Wearable calm</p>
+      <h1>Feel your music.<br>Soothe your senses.</h1>
+      <p class="lead">Soulsoothe turns sound into gentle touch at your feet, wrist and head. Press <strong>Start demo</strong> to watch each wearable come alive with colour.</p>
+      <div class="hero-actions">
+        <button id="hero-start" class="primary" type="button">Start demo</button>
+        <a class="ghost" href="#how">How it works</a>
+      </div>
+    </section>
+
+    <section id="demo" class="demo" aria-labelledby="demo-title">
+      <div class="demo-head">
+        <h2 id="demo-title">Live demo</h2>
+        <div class="status" role="status"><span class="dot" aria-hidden="true"></span><span id="status">Ready</span></div>
+      </div>
+
+      <div class="controls">
+        <div class="buttons">
+          <button id="start" class="primary" type="button">Start demo</button>
+          <button id="choose" class="secondary" type="button">Play your own track</button>
+          <input id="file" type="file" accept="audio/*" hidden>
+          <button id="stop" class="secondary" type="button" hidden>Stop</button>
+          <label class="sound"><input id="sound" type="checkbox" checked> Sound on</label>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Wearable">
+          <button role="tab" aria-selected="true" data-view="soles" id="tab-soles">Soles</button>
+          <button role="tab" aria-selected="false" data-view="wrist" id="tab-wrist">Wristband</button>
+          <button role="tab" aria-selected="false" data-view="head" id="tab-head">Headband</button>
+          <button role="tab" aria-selected="false" data-view="all" id="tab-all">All three</button>
+        </div>
+        <fieldset class="modes" id="modes">
+          <legend>Feel</legend>
+          <label><input type="radio" name="mode" value="music" checked> <span>Music</span></label>
+          <label><input type="radio" name="mode" value="calm"> <span>Calm</span></label>
+        </fieldset>
+      </div>
+
+      <div class="stage" id="stage">
+        <svg class="canvas" id="canvas" viewBox="0 0 900 560" role="img" aria-labelledby="canvas-title canvas-desc">
+          <title id="canvas-title">Soulsoothe wearables responding to music</title>
+          <desc id="canvas-desc">Glowing points on illustrated wearables brighten and send out coloured ripples as the bass, middle and treble of the music change. Positions are illustrative.</desc>
+          <defs id="defs"></defs>
+          <g id="scene"></g>
+        </svg>
+        <p class="palette" id="palette"></p>
+      </div>
+      <p class="note">Visual simulation in your browser. No device is connected, nothing is recorded, and audio never leaves this page.</p>
+    </section>
+
+    <section id="how" class="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        <li><strong>Listen.</strong> Soulsoothe splits music into deep, middle and bright sound.</li>
+        <li><strong>Feel.</strong> Each part becomes a soft vibration at a different spot: bass at the heel, melody in the middle, sparkle at the toes.</li>
+        <li><strong>Unwind.</strong> Calm slows everything into a gentle, steady glow so you can switch off.</li>
+      </ol>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">Bring Soulsoothe to your space</h2>
+      <p>We are talking with spas, wellness studios and early partners.</p>
+      <a class="primary" href="mailto:thushara@tinker-design.com?subject=Soulsoothe%20early%20access">Request early access</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Soulsoothe. All rights reserved.</span>
+    <span>A wellness concept demo. Not a medical device.</span>
+  </footer>
+</body>
+</html>
