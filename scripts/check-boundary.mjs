@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { hash } from './terms.mjs';
 
 const blocked = new Set(JSON.parse(readFileSync(new URL('./boundary-hashes.json', import.meta.url), 'utf8')));
-const skip = /\.(png|jpg|jpeg|gif|ico|woff2?|ttf)$|^scripts\/boundary-hashes\.json$/;
+const skip = /\.(png|jpg|jpeg|gif|ico|woff2?|ttf)$|^scripts\/boundary-hashes\.json$|^landing\/fonts\/OFL-[a-z]+\.txt$/;
 
 let files;
 try {
