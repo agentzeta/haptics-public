@@ -1,4 +1,4 @@
-import { startDemoTrack, startFile, follow } from './audio.js';
+import { startDemoTrack, startFile, startTab, canShareTab, follow } from './audio.js';
 import { PALETTES, buildScene, spawnWave, stepWaves } from './scene.js';
 
 const $ = (id) => document.getElementById(id);
@@ -11,7 +11,6 @@ let handle = buildScene(canvas, view);
 let source = null;
 let waves = [];
 let frame = 0;
-let idlePhase = 0;
 
 function setStatus(text, live) {
   $('status').textContent = text;
@@ -40,21 +39,20 @@ function mode() {
   return document.querySelector('input[name="mode"]:checked').value;
 }
 
-/** Gentle idle shimmer so the page never looks dead before the demo starts. */
-function idleLevels(t) {
-  idlePhase = t / 1000;
-  const wobble = (k) => 0.12 + 0.08 * Math.sin(idlePhase * 0.9 + k);
-  return { left: { low: wobble(0), mid: wobble(1.3), high: wobble(2.6) }, right: { low: wobble(0.6), mid: wobble(1.9), high: wobble(3.2) } };
+/** A faint, still glow while waiting, so it is never mistaken for a response to sound. */
+const IDLE = { low: 0.05, mid: 0.05, high: 0.05 };
+function idleLevels() {
+  return { left: IDLE, right: IDLE };
 }
 
 function tick(now) {
   const live = Boolean(source);
-  const levels = live ? source.read() : idleLevels(now);
+  const levels = live ? source.read() : idleLevels();
   const calm = live && mode() === 'calm';
   for (const item of handle.items) {
     let target = levels[item.side][item.band];
     if (live) target = Math.min(1, target * (item.band === 'high' ? 2.2 : item.band === 'mid' ? 1.5 : 1.15));
-    if (calm) target = 0.12 + Math.min(target, 0.7) * 0.55;
+    if (calm) target = Math.min(target, 0.7) * 0.6; // softer and slower, and dark in silence
     item.level = calm ? follow(item.level, target, 0.06, 0.03) : follow(item.level, target);
     item.node.style.setProperty('--level', item.level.toFixed(3));
     const gap = calm ? 900 : 200 + (1 - item.level) * 300;
@@ -67,19 +65,27 @@ function tick(now) {
   frame = requestAnimationFrame(tick);
 }
 
+let runToken = 0;
 async function run(starter, label) {
   stop();
+  const token = ++runToken;
+  setStatus('Starting…', false);
   try {
-    source = await starter();
-    setStatus(label, true);
+    const started = await starter();
+    if (token !== runToken) { started.stop(); return; } // a newer start or a stop won the race
+    source = started;
+    setStatus(typeof label === 'function' ? label(started) : label, true);
     document.getElementById('demo').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   } catch (error) {
+    if (token !== runToken) return;
     source = null;
-    setStatus(error.message || 'Could not start audio', false);
+    const cancelled = error?.name === 'NotAllowedError' || error?.name === 'AbortError';
+    setStatus(cancelled ? 'Sharing cancelled. Ready' : error.message || 'Could not start audio', false);
   }
 }
 
 function stop() {
+  runToken += 1;
   if (source) source.stop();
   source = null;
   setStatus('Ready', false);
@@ -90,6 +96,12 @@ $('start').addEventListener('click', startDemo);
 $('hero-start').addEventListener('click', startDemo);
 $('stop').addEventListener('click', stop);
 $('choose').addEventListener('click', () => $('file').click());
+if (canShareTab()) {
+  $('tab').addEventListener('click', () => run(() => startTab({ onEnded: stop }), 'Listening to your shared tab'));
+} else {
+  $('tab').hidden = true;
+  $('tab-help').textContent = 'Playing from another tab works in Chrome or Edge on a computer. Here, use the demo track or your own file.';
+}
 $('file').addEventListener('change', (event) => {
   const file = event.target.files?.[0];
   if (file) run(() => startFile(file, { audible: $('sound').checked, onEnded: stop }), `Playing ${file.name}`);
@@ -103,3 +115,7 @@ if (['soles', 'wrist', 'head', 'all'].includes(params.get('view'))) select(param
 else select('soles');
 frame = requestAnimationFrame(tick);
 window.addEventListener('pagehide', () => { cancelAnimationFrame(frame); stop(); });
+// Coming back with the Back button can restore a frozen page: reset it cleanly.
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) { stop(); cancelAnimationFrame(frame); frame = requestAnimationFrame(tick); }
+});

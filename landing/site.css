@@ -56,6 +56,7 @@ p { margin: 0; }
 .hero-lead { max-width: var(--measure); margin-top: 1.75rem; font-size: 1.15rem; color: #d9d2ea; }
 .hero-art { margin: 0; justify-self: center; width: min(100%, 520px); }
 .hero-art canvas { width: 100%; height: auto; display: block; }
+.hero-art figcaption { text-align: center; font-size: .85rem; color: #a99fc4; margin-top: .5rem; }
 
 /* forms */
 .signup button { font: 600 1rem var(--sans); border: 0; border-radius: 999px; padding: .95rem 1.5rem; cursor: pointer; background: var(--coral); color: #2a1f2c; transition: background .2s; }
@@ -156,3 +157,25 @@ p { margin: 0; }
   .brand img { width: 160px; height: auto; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* listening station */
+.station { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 5vw, 4.5rem); }
+.station-copy p { margin-top: 1.25rem; max-width: var(--measure); }
+.station-parts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.5rem; align-self: center; }
+.station-parts dt { font-family: var(--serif); font-size: 1.45rem; color: var(--ink); margin-bottom: .35rem; }
+.station-parts dd { margin: 0; }
+.station-note { grid-column: 1 / -1; font-size: .92rem; color: #6b6684; border-top: 1px solid #e4def0; padding-top: 1.25rem; }
+/* studios */
+.studios { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); padding: clamp(4rem, 9vw, 7rem) clamp(1.25rem, 5vw, 4.5rem); background: #f7e9e4; scroll-margin-top: 1rem; }
+.studios p { margin-top: 1rem; max-width: 26rem; }
+.pilot { margin: 0; padding: 0; list-style: none; display: grid; gap: .9rem; align-content: start; }
+.pilot li { padding-left: 1.6rem; position: relative; }
+.pilot li::before { content: ""; position: absolute; left: 0; top: .45em; width: .7rem; height: .7rem; border-radius: 50%; border: 2px solid var(--coral); }
+.signup-studio { display: grid; gap: .6rem; align-content: start; }
+.signup-studio label:not(.consent) { font-weight: 600; font-size: .95rem; }
+.signup-studio input[type="email"], .signup-studio input[type="text"] { font: inherit; border-radius: 999px; padding: .8rem 1.2rem; border: 1px solid #dcc6bf; background: #fff; }
+.signup-studio .consent { font-size: .85rem; }
+.signup-studio button { justify-self: start; margin-top: .4rem; }
+.signup-studio .form-status.ok { color: #2f7d6d; }
+.signup-studio .form-status.err { color: #a33b2b; }
+@media (max-width: 860px) { .station, .studios { grid-template-columns: 1fr; } .station-parts { grid-template-columns: 1fr; } }

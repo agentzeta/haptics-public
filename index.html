@@ -17,7 +17,7 @@
 <body>
   <header class="top">
     <a class="logo" href="./" aria-label="Soulsoothe home"><img src="brand/logo.svg" alt="Soulsoothe" width="276" height="64"></a>
-    <a class="top-link" href="#demo">Try the demo</a>
+    <nav class="top-nav"><a class="top-link" href="room">Listening room</a> <a class="top-link" href="#demo">Try the demo</a></nav>
   </header>
 
   <main>
@@ -40,11 +40,13 @@
       <div class="controls">
         <div class="buttons">
           <button id="start" class="primary" type="button">Start demo</button>
-          <button id="choose" class="secondary" type="button">Play your own track</button>
+          <button id="tab" class="secondary" type="button">Play from a browser tab</button>
+          <button id="choose" class="secondary" type="button">Play a file</button>
           <input id="file" type="file" accept="audio/*" hidden>
           <button id="stop" class="secondary" type="button" hidden>Stop</button>
           <label class="sound"><input id="sound" type="checkbox" checked> Sound on</label>
         </div>
+        <p class="help" id="tab-help">Open YouTube, Spotify or any music in another tab, press <strong>Play from a browser tab</strong>, pick that tab in the list your browser shows, and switch on <strong>Share tab audio</strong>. Works in Chrome or Edge on a computer.</p>
         <div class="tabs" role="tablist" aria-label="Wearable">
           <button role="tab" aria-selected="true" data-view="soles" id="tab-soles">Soles</button>
           <button role="tab" aria-selected="false" data-view="wrist" id="tab-wrist">Wristband</button>
@@ -67,7 +69,7 @@
         </svg>
         <p class="palette" id="palette"></p>
       </div>
-      <p class="note">Visual simulation in your browser. No device is connected, nothing is recorded, and audio never leaves this page.</p>
+      <p class="note">Visual simulation in your browser. No device is connected, nothing is recorded, and shared audio never leaves your computer.</p>
     </section>
 
     <section id="how" class="how" aria-labelledby="how-title">

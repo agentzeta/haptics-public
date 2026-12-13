@@ -20,10 +20,16 @@ Live: https://haptics-beta-waitlist.vercel.app. Contact: soulsoothebeta@proton.m
 
 ## How sign-ups reach you
 
-Every sign-up is emailed to soulsoothebeta@proton.me through FormSubmit (no account or key).
-The very first submission triggers an activation email from FormSubmit to that inbox: click
-**Activate Form** once. Sign-ups made before activation are not delivered, so submit a test
-sign-up yourself first. After activation FormSubmit sends a random string; replace the address
-in `INBOX` in `site.js` with it to hide the inbox address from the page source.
+Each sign-up is tried on three routes in order and counts once any one confirms:
 
-Connecting the optional database (steps 3 and 4 above) also keeps a copy you can export.
+1. **Web3Forms (recommended).** Go to web3forms.com, enter soulsoothebeta@proton.me under
+   "Create your Access Key", and copy the key from the email it sends. In Vercel, open this
+   project, then **Settings → Environment Variables**, add `WEB3FORMS_ACCESS_KEY` with that key
+   and redeploy. The key is designed to be public; it only lets people send you form emails.
+2. **FormSubmit (fallback).** Works once the one-time "Activate Form" email it sends to the inbox
+   has been clicked. Check Proton's spam folder for it.
+3. **Your own database (optional).** Connect Upstash for Redis under **Storage**; sign-ups are
+   then kept and can be downloaded from `/api/export?key=WAITLIST_ADMIN_KEY`.
+
+If all three fail, the visitor sees the inbox address to email instead, and the browser console
+lists why each route failed.

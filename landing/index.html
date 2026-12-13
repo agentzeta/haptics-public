@@ -24,6 +24,7 @@
     <a href="/" class="brand" aria-label="Soulsoothe home"><img src="/brand/logo-reversed.svg" alt="Soulsoothe" width="207" height="48"></a>
     <nav aria-label="Main">
       <a href="https://haptics-public.vercel.app">Try the demo</a>
+      <a href="#studios">For studios</a>
       <a class="pill" href="#join">Join the beta</a>
     </nav>
   </header>
@@ -32,7 +33,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">Music you<br>can feel.</h1>
-        <p class="hero-lead">Soulsoothe turns the music you love into gentle, adjustable touch: a slow pulse at the heel, a drift through the arch, a shimmer at the toes. Put on a track, close your eyes, and let your whole body listen.</p>
+        <p class="hero-lead">The Soulsoothe Listening Station is a soft pad you rest your feet on while you listen. It turns the music into gentle, adjustable touch: a slow pulse at the heel, a soft roll through the arch, a shimmer at the toes.</p>
         <form class="signup signup-inline" data-source="hero" novalidate>
           <label class="sr" for="hero-email">Email address</label>
           <input id="hero-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
@@ -45,6 +46,7 @@
       </div>
       <figure class="hero-art" aria-hidden="true">
         <canvas id="sole" width="560" height="640"></canvas>
+        <figcaption>The Listening Station foot pad. Illustration.</figcaption>
       </figure>
     </section>
 
@@ -60,34 +62,51 @@
       </ol>
     </section>
 
-    <section class="family" aria-labelledby="family-title">
-      <h2 id="family-title">Three ways to wear it.</h2>
-      <div class="family-row">
-        <article class="piece piece-soles">
-          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="18"/><circle cx="60" cy="60" r="34"/><circle cx="60" cy="60" r="52"/></svg>
-          <h3>Soles</h3>
-          <p>A soft foot pad you rest your feet on while you sit back. Where most people start.</p>
-        </article>
-        <article class="piece piece-wrist">
-          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="18"/><circle cx="60" cy="60" r="34"/><circle cx="60" cy="60" r="52"/></svg>
-          <h3>Wristband</h3>
-          <p>A soft band for the desk, the train and the moment before you walk into a room.</p>
-        </article>
-        <article class="piece piece-head">
-          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="18"/><circle cx="60" cy="60" r="34"/><circle cx="60" cy="60" r="52"/></svg>
-          <h3>Headband</h3>
-          <p>A light band for lying down, with soft touch at the crown and temples.</p>
-        </article>
+    <section class="station" aria-labelledby="station-title">
+      <div class="station-copy">
+        <h2 id="station-title">The Listening Station.</h2>
+        <p>One soft pad for your feet, a pair of good headphones and a dial within reach. Sit back, choose your music and turn the touch up or down. Press stop at any time.</p>
       </div>
+      <dl class="station-parts">
+        <div><dt>Foot pad</dt><dd>A low, soft, wipe-clean pad that rests in front of any chair or lounger.</dd></div>
+        <div><dt>Your music</dt><dd>Plays through headphones or the room's speakers; the pad follows it as it plays.</dd></div>
+        <div><dt>Intensity dial</dt><dd>From barely there to a clear, warm pulse. You decide.</dd></div>
+        <div><dt>Stop button</dt><dd>One press and the touch stops straight away.</dd></div>
+      </dl>
+      <p class="station-note">A wristband and a headband are in early development and are not part of the beta.</p>
     </section>
 
     <section class="moments" aria-labelledby="moments-title">
       <h2 id="moments-title">Made for the slow part of the day.</h2>
       <dl>
         <div><dt>At home</dt><dd>Wind down after work with a playlist you feel from the floor up, at whatever volume suits the room.</dd></div>
-        <div><dt>In spas and studios</dt><dd>Our first beta sessions run with partner spas and sound studios, as a twenty-minute add-on to treatments people already love.</dd></div>
-        <div><dt>At live events</dt><dd>Concerts and listening evenings where the whole room feels the music together, including people who hear it differently.</dd></div>
+        <div><dt>In spas and studios</dt><dd>Our first beta sessions run with partner spas and sound studios, as a twenty-minute session guests can add to a visit.</dd></div>
+        <div><dt>In quiet lounges</dt><dd>A twenty-minute listening session in a studio lounge or relaxation room, before or after a spa visit.</dd></div>
       </dl>
+    </section>
+
+    <section id="studios" class="studios" aria-labelledby="studios-title">
+      <div>
+        <h2 id="studios-title">For spas and studios.</h2>
+        <p>We are placing a small number of Listening Stations in Great Britain in 2027 for paid four-week pilots.</p>
+      </div>
+      <ul class="pilot">
+        <li>One Listening Station, set up by us</li>
+        <li>A short guide for staff and a cleaning routine</li>
+        <li>A curated set of listening sessions for your guests</li>
+        <li>A closing report: bookings, repeat visits and guest ratings</li>
+      </ul>
+      <form class="signup signup-studio" data-source="studio" novalidate>
+        <label for="studio-venue">Venue name and town</label>
+        <input id="studio-venue" name="venue" type="text" autocomplete="organization" placeholder="Willow Studio, Bath">
+        <label for="studio-email">Work email</label>
+        <input id="studio-email" name="email" type="email" autocomplete="email" placeholder="you@yourstudio.co.uk" required>
+        <input type="hidden" name="role" value="spa">
+        <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent"><input name="consent" type="checkbox" required> <span>Contact me about a studio pilot. <a href="/privacy">Privacy</a></span></label>
+        <button type="submit">Book a studio audition</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
     </section>
 
     <section class="demo-band" aria-labelledby="demo-title">
@@ -125,7 +144,8 @@
       <details><summary>Do I need special music?</summary><p>No. Soulsoothe works with whatever you play: streaming, your own files or a live room. Slow, warm music tends to feel best.</p></details>
       <details><summary>Is Soulsoothe a medical device?</summary><p>No. Soulsoothe is a wellness product for enjoying music and unwinding. It does not diagnose, prevent or treat any condition.</p></details>
       <details><summary>When can I buy one?</summary><p>We are starting with a beta in Great Britain in 2027. Waitlist members hear first, and get first access to beta places.</p></details>
-      <details><summary>Can my spa or studio take part?</summary><p>Yes. Choose "A spa or studio" when you join and we will be in touch about founding-partner sessions.</p></details>
+      <details><summary>Can my spa or studio take part?</summary><p>Yes. Use the studio form above and we will arrange an audition, then a paid four-week pilot if it suits your guests.</p></details>
+      <details><summary>Is the demo the real product?</summary><p>No. The browser demo shows how the music is mapped to touch, using light. The feel itself needs the pad; that is what the beta is for.</p></details>
     </section>
   </main>
 

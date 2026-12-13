@@ -180,6 +180,47 @@ export function startDemoTrack({ audible = true } = {}) {
   };
 }
 
+/** True when this browser can capture another tab's or window's audio. */
+export function canShareTab() {
+  return Boolean(navigator.mediaDevices?.getDisplayMedia) && !/^((?!chrome|android|crios|edg).)*safari/i.test(navigator.userAgent);
+}
+
+/**
+ * Audio from another browser tab or window (YouTube, Spotify web, SoundCloud…).
+ * The browser shows its own picker listing open tabs and windows; the visitor chooses one
+ * and ticks "Share tab audio". Only the audio is used; the video track is stopped at once.
+ * The tab keeps playing through its own speakers, so nothing is routed out here.
+ */
+export async function startTab({ onEnded } = {}) {
+  const stream = await navigator.mediaDevices.getDisplayMedia({
+    video: true,
+    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+    preferCurrentTab: false,
+    selfBrowserSurface: 'exclude',
+    surfaceSwitching: 'include',
+    systemAudio: 'include',
+  });
+  stream.getVideoTracks().forEach((t) => t.stop());
+  const [track] = stream.getAudioTracks();
+  if (!track) {
+    stream.getTracks().forEach((t) => t.stop());
+    throw new Error('No sound was shared. Choose a tab and switch on "Share tab audio", then try again.');
+  }
+  const context = makeContext();
+  const source = context.createMediaStreamSource(new MediaStream([track]));
+  const read = reader(context, analysers(context, source));
+  track.addEventListener('ended', () => onEnded?.());
+  return {
+    read,
+    label: track.label || 'a browser tab',
+    setAudible() {},
+    stop() {
+      track.stop();
+      context.close();
+    },
+  };
+}
+
 /** The visitor's own track, played from a local file. */
 export async function startFile(file, { audible = true, onEnded } = {}) {
   if (!file.type.startsWith('audio/')) throw new Error('Please choose an audio file.');
