@@ -17,6 +17,11 @@ Live demo: https://haptics-public-demo.vercel.app
 Positions are illustrative. No device is connected and nothing is recorded.
 This is a wellness concept demo, not a medical device.
 
+## Landing page and waitlist
+
+`landing/` is the Soulsoothe website with the beta waitlist form. Deploy it as a second
+Vercel project with Root Directory `landing`. Setup steps are in `landing/README.md`.
+
 ## Run locally
 
 ```sh
