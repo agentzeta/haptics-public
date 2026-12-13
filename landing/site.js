@@ -98,7 +98,12 @@ function startSole(canvas) {
   requestAnimationFrame(draw);
 }
 
-// Waitlist forms.
+// Waitlist forms. Sign-ups are emailed to soulsoothebeta@proton.me through FormSubmit.
+// After activating, FormSubmit sends a random string; put it here instead of the address
+// to keep the inbox address out of the page source.
+const INBOX = 'https://formsubmit.co/ajax/soulsoothebeta@proton.me';
+const ROLE_NAMES = { listener: 'Listener', spa: 'Spa or studio', partner: 'Brand or partner', press: 'Press' };
+
 async function submit(form) {
   const status = form.querySelector('.form-status');
   const button = form.querySelector('button[type="submit"]');
@@ -116,25 +121,35 @@ async function submit(form) {
     status.classList.add('err');
     return;
   }
+  if (data.get('website')) { form.reset(); return; } // bot trap
   button.disabled = true;
   status.textContent = 'Joining…';
+  const role = data.get('role') || 'listener';
+  const source = `${form.dataset.source}${location.search}`.slice(0, 120);
   try {
-    const response = await fetch('/api/subscribe', {
+    // 1. Email the sign-up to the Soulsoothe inbox.
+    const response = await fetch(INBOX, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         email,
-        role: data.get('role') || 'listener',
-        consent: true,
-        website: data.get('website') || '',
-        source: `${form.dataset.source}${location.search}`.slice(0, 120),
+        role: ROLE_NAMES[role] || role,
+        source,
+        consent: 'Yes: email me about the Soulsoothe beta',
+        _subject: `New Soulsoothe beta sign-up (${ROLE_NAMES[role] || role})`,
+        _template: 'table',
+        _captcha: 'false',
       }),
     });
     const body = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(body.error || 'We could not save your sign-up. Try again in a minute.');
-    status.textContent = body.alreadyJoined
-      ? 'You are already on the waitlist. We will be in touch.'
-      : 'You are on the waitlist. We will email you when the beta opens.';
+    if (!response.ok || String(body.success) !== 'true') throw new Error('Sign-ups could not be sent just now. Try again in a minute, or email soulsoothebeta@proton.me.');
+    // 2. Also keep a copy if a waitlist database is connected (optional, never blocks).
+    fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, role, consent: true, source }),
+    }).catch(() => {});
+    status.textContent = 'You are on the waitlist. We will email you when the beta opens.';
     status.classList.add('ok');
     form.reset();
     window.va?.('event', { name: 'waitlist_joined', source: form.dataset.source });

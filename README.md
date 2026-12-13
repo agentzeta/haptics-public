@@ -3,7 +3,9 @@
 Soulsoothe turns music into gentle touch at the feet, wrist and head.
 This repository holds the public visual demo, a static site with no build step.
 
-Live demo: https://haptics-public-demo.vercel.app
+Live demo: https://haptics-public.vercel.app
+Website and beta waitlist: https://haptics-beta-waitlist.vercel.app
+Contact: soulsoothebeta@proton.me
 
 ## What the demo shows
 
@@ -33,7 +35,7 @@ npm run verify       # unit tests and the public boundary check
 
 Import this repository in Vercel with the framework preset **Other**, no build command
 and the project root as the output directory. Set the project name to
-`haptics-public-demo` to get https://haptics-public-demo.vercel.app.
+`haptics-public` to get https://haptics-public.vercel.app.
 
 ## Contributing
 

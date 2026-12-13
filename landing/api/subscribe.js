@@ -13,7 +13,7 @@ export default async function handler(req, res) {
     return res.status(result.status).json({ error: result.error });
   }
   const store = storeConfig();
-  if (!store) return res.status(503).json({ error: 'The waitlist is not open yet. Email thushara@tinker-design.com to join.' });
+  if (!store) return res.status(202).json({ ok: true, stored: false });
 
   const { email, role, source, at } = result.entry;
   try {

@@ -72,8 +72,9 @@ test('subscribe saves to storage and reports repeats', async () => {
   }
 });
 
-test('subscribe without storage says the waitlist is not open', async () => {
+test('subscribe without storage accepts quietly', async () => {
   const r = mockRes();
   await subscribe({ method: 'POST', body: { email: 'ada@example.com', consent: true } }, r);
-  assert.equal(r.statusCode, 503);
+  assert.equal(r.statusCode, 202);
+  assert.equal(r.body.stored, false);
 });
