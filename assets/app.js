@@ -100,7 +100,7 @@ if (canShareTab()) {
   $('tab').addEventListener('click', () => run(() => startTab({ onEnded: stop }), 'Listening to your shared tab'));
 } else {
   $('tab').hidden = true;
-  $('tab-help').textContent = 'Playing from another tab works in Chrome, Edge and Firefox on a computer. Here, use the demo track or your own file.';
+  $('tab-help').textContent = 'Playing from another tab works in Chrome or Edge on a computer. Here, use the demo track or your own file.';
 }
 $('file').addEventListener('change', (event) => {
   const file = event.target.files?.[0];
