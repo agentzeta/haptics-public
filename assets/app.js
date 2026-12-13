@@ -1,5 +1,5 @@
-import { startDemoTrack, startFile, startTab, canShareTab, follow } from './audio.js';
-import { PALETTES, buildScene, spawnWave, stepWaves } from './scene.js';
+import { startDemoTrack, startFile, startTab, canShareTab, follow } from './audio.js?v=20261213b';
+import { PALETTES, buildScene, spawnWave, stepWaves } from './scene.js?v=20261213b';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('canvas');
@@ -97,10 +97,10 @@ $('hero-start').addEventListener('click', startDemo);
 $('stop').addEventListener('click', stop);
 $('choose').addEventListener('click', () => $('file').click());
 if (canShareTab()) {
-  $('tab').addEventListener('click', () => run(() => startTab({ onEnded: stop }), 'Listening to your shared tab'));
+  $('tab').addEventListener('click', () => run(() => startTab({ onEnded: stop }), 'Listening to your shared audio'));
 } else {
   $('tab').hidden = true;
-  $('tab-help').textContent = 'Playing from another tab works in Chrome or Edge on a computer. Here, use the demo track or your own file.';
+  $('tab-help').textContent = 'Sharing audio from another tab works in Chrome, Edge and Brave on a computer. Here, use the demo track or your own file.';
 }
 $('file').addEventListener('change', (event) => {
   const file = event.target.files?.[0];

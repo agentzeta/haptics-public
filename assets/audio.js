@@ -204,7 +204,7 @@ export async function startTab({ onEnded } = {}) {
   const [track] = stream.getAudioTracks();
   if (!track) {
     stream.getTracks().forEach((t) => t.stop());
-    throw new Error('No sound was shared. Choose a tab and switch on "Share tab audio", then try again.');
+    throw new Error('No sound was shared. Choose a tab (not a window) and keep "Also share tab audio" on, then try again.');
   }
   const context = makeContext();
   const source = context.createMediaStreamSource(new MediaStream([track]));

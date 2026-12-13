@@ -90,3 +90,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 }
 .help { font-size: 13px; color: var(--muted); margin: 0; max-width: 62ch; }
 .top-nav { display: flex; gap: 18px; }
+.share { flex-direction: column; align-items: flex-start; gap: 1px; background: var(--ink); color: #fff; border-radius: 16px; padding: 10px 20px; line-height: 1.2; }
+.share:hover { background: #2f2848; }
+.share-title { font-weight: 700; font-size: 15px; }
+.share-sub { font-weight: 400; font-size: 12px; opacity: .8; }

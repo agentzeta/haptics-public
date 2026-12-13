@@ -5,7 +5,7 @@
 </style>
 <header><b><i>◎</i> soulsoothe</b><nav style="margin:0;gap:9px"><a href="./">Wearables demo</a><a href="https://haptics-beta-waitlist.vercel.app/#studios">Host a session</a></nav></header>
 <main><section><div class=tag>Studio series &nbsp; / &nbsp; 01</div><h1>Music you<br>can <em>feel.</em></h1><p>Settle into a chair. Rest your feet on a soft pad. Imagine the pulse of a song meeting you through the soles of your feet.</p>
-<nav><button id=play>▶︎ &nbsp; Listen now</button><button id=pick>＋ Your music</button><input hidden type=file accept="audio/*" id=file></nav>
+<nav><button id=play>▶︎ &nbsp; Listen now</button><button id=share>Share audio</button><button id=pick>＋ Your music</button><input hidden type=file accept="audio/*" id=file></nav>
 <div id=note role=status>Original soundscape · 60 sec &nbsp; / &nbsp; Visual preview only</div></section>
 <figure><svg viewBox="0 0 700 460" role=img aria-label="Illustration of a seated listening pad with two pools of light">
 <defs>
@@ -32,7 +32,7 @@ const $=s=>document.getElementById(s),el=(id,s)=>$(id).insertAdjacentHTML('befor
 for(let i=0;i<9;i++)el('orbit','<ellipse cx="350" cy="229" rx="'+(245+i*13)+'" ry="'+(130+i*10)+'" transform="rotate(-16 350 229)"/>')
 for(let i=34;i>0;i--)el('side','<use href="#pad" transform="translate('+(-.48*i)+' '+(.87*i)+')" fill="url(#edge)"/>')
 for(let i=0;i<2;i++){el('lights','<g transform="translate('+(i?97:-97)+' -7)"><g id="lamp'+i+'"><circle r="116" fill="url(#glow)"/>'+Array.from({length:8},(_,j)=>'<circle r="'+(17+j*10)+'" fill="none" stroke="#ffdfbc" opacity="'+(.8-j*.085)+'"/>').join('')+'</g></g>')}
-let ac,gain,analysers,buf,original,src,start=0,pos=0,active=false,lit=true,version=0,busy=false;
+let ac,gain,analysers,buf,original,src,start=0,pos=0,active=false,lit=true,version=0,busy=false,live=null;
 const player=$('play'),seek=$('seek'),ctx=document.querySelector('canvas').getContext('2d'),data=[new Uint8Array(512),new Uint8Array(512)];
 $('still').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function init(){if(!ac){ac=new AudioContext();gain=ac.createGain();gain.connect(ac.destination);$('volume').oninput=()=>gain.gain.setTargetAtTime(+$('volume').value/100,ac.currentTime,.025);$('volume').oninput();let split=ac.createChannelSplitter(2);analysers=[0,1].map(i=>{let a=ac.createAnalyser();a.fftSize=1024;a.maxDecibels=-10;a.smoothingTimeConstant=.65;split.connect(a,i);return a});gain.splitter=split}return ac.resume()}
@@ -43,14 +43,24 @@ for(let n=0;n<72;n++){let t=n*.8,shift=[1,.8909,.74915,.8409][Math.floor(n/6)%4]
 for(let j=0;j<sr*3;j++)d[d.length-1-j]*=j/(sr*3)}return b}
 function pause(){if(active){pos=Math.min(buf.duration,ac.currentTime-start);src.onended=null;src.stop();src.disconnect()}active=false;player.textContent='▶︎  '+(pos?'Resume':'Listen now')}
 function run(){if(pos>=buf.duration)pos=0;src=ac.createBufferSource();src.buffer=buf;src.connect(gain);src.connect(gain.splitter);start=ac.currentTime-pos;active=true;src.onended=()=>{active=false;pos=0;player.textContent='▶︎  Replay'};src.start(0,pos);player.textContent='Ⅱ  Pause'}
-player.onclick=async()=>{if(active)return pause();if(busy)return;let v=++version;try{await init();if(v!==version)return;buf??=original??=compose();run()}catch{$('note').textContent='Audio unavailable. Try a recent browser.'}}
-$('pick').onclick=()=>$('file').click();
-$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';pause();let v=++version;busy=true;$('note').textContent='Opening your track locally…';try{if(f.size>40000000)throw Error();await init();let b=await ac.decodeAudioData(await f.arrayBuffer());if(v!==version)return;buf=b;pos=0;seek.max=b.duration;$('title').textContent=f.name;$('kind').textContent='Local track';$('note').textContent='Visual preview only · Audio stays here';run()}catch{if(v===version)$('note').textContent='Try an MP3 or WAV under 40 MB.'}finally{if(v===version)busy=false}}
-$('reset').onclick=()=>{version++;busy=false;pause();pos=0;buf=original;seek.max=60;player.textContent='▶︎  Listen now';$('title').textContent='Afterglow';$('kind').textContent='Original composition';$('note').textContent='Original soundscape · 60 sec / Visual preview only'}
+player.onclick=async()=>{stopLive();if(active)return pause();if(busy)return;let v=++version;try{await init();if(v!==version)return;buf??=original??=compose();run()}catch{$('note').textContent='Audio unavailable. Try a recent browser.'}}
+$('pick').onclick=()=>{stopLive();$('file').click()};
+function stopLive(){if(!live)return;live.tr.onended=null;live.tr.stop();live.s.disconnect();live=null;$('share').textContent='Share audio';$('title').textContent='Afterglow';$('kind').textContent='Original composition';$('note').textContent='Original soundscape · 60 sec / Visual preview only'}
+$('share').onclick=async()=>{if(live)return stopLive();let v=++version;busy=false;pause();
+if(!navigator.mediaDevices?.getDisplayMedia){$('note').textContent='Sharing audio works in Chrome, Edge and Brave on a computer.';return}
+try{const st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},selfBrowserSurface:'exclude',surfaceSwitching:'include',systemAudio:'include'});
+st.getVideoTracks().forEach(t=>t.stop());const tr=st.getAudioTracks()[0];
+if(!tr){$('note').textContent='No sound was shared. Choose a tab (not a window) and keep "Also share tab audio" on.';return}
+await init();if(v!==version){tr.stop();return}
+const s=ac.createMediaStreamSource(new MediaStream([tr]));s.connect(gain.splitter);live={tr,s};tr.onended=stopLive;
+$('title').textContent='Shared audio';$('kind').textContent='From another tab';$('note').textContent='Listening to your shared tab · Visual preview only';$('share').textContent='Stop sharing'}
+catch(e){$('note').textContent=e.name==='NotAllowedError'?'Sharing cancelled.':'Sharing is not available here. Try Chrome, Edge or Brave on a computer.'}};
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;stopLive();e.target.value='';pause();let v=++version;busy=true;$('note').textContent='Opening your track locally…';try{if(f.size>40000000)throw Error();await init();let b=await ac.decodeAudioData(await f.arrayBuffer());if(v!==version)return;buf=b;pos=0;seek.max=b.duration;$('title').textContent=f.name;$('kind').textContent='Local track';$('note').textContent='Visual preview only · Audio stays here';run()}catch{if(v===version)$('note').textContent='Try an MP3 or WAV under 40 MB.'}finally{if(v===version)busy=false}}
+$('reset').onclick=()=>{stopLive();version++;busy=false;pause();pos=0;buf=original;seek.max=60;player.textContent='▶︎  Listen now';$('title').textContent='Afterglow';$('kind').textContent='Original composition';$('note').textContent='Original soundscape · 60 sec / Visual preview only'}
 seek.oninput=()=>{let r=active;pause();pos=+seek.value;if(r)run()};
 $('visual').onclick=()=>{lit=!lit;$('visual').setAttribute('aria-pressed',lit);$('visual').textContent=lit?'Light on':'Light off'};
 const stamp=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
 function draw(){let t=active?ac.currentTime-start:pos;seek.value=t;$('clock').textContent=stamp(t)+' / '+stamp(+seek.max);ctx.clearRect(0,0,600,70);
-for(let i=0;i<2;i++){let a=data[buf?.numberOfChannels===1?0:i];if(active)analysers[buf.numberOfChannels===1?0:i].getByteFrequencyData(a);let m=active?Math.pow(Math.max(...a)/255,3):.63,move=lit&&!$('still').checked&&active;let l=$('lamp'+i);l.style.opacity=lit?move?.14+.86*m:.74:0;l.setAttribute('transform','scale('+(move?.5+.65*m:.88)+')');
+for(let i=0;i<2;i++){let a=data[!live&&buf?.numberOfChannels===1?0:i];if(active||live)analysers[!live&&buf.numberOfChannels===1?0:i].getByteFrequencyData(a);let m=(active||live)?Math.pow(Math.max(...a)/255,3):.63,move=lit&&!$('still').checked&&(active||live);let l=$('lamp'+i);l.style.opacity=lit?move?.14+.86*m:.74:0;l.setAttribute('transform','scale('+(move?.5+.65*m:.88)+')');
 for(let j=0;j<48;j++){let h=move?2+a[Math.floor(Math.pow(j/47,2)*180)]*.24:lit?3:0;ctx.fillStyle=i?'#c8b1ee':'#ffc2a4';ctx.fillRect(300+(i?1:-1)*(4+j*6),35-h/2,3,h)}}requestAnimationFrame(draw)}draw();addEventListener('pagehide',()=>{version++;busy=false;pause()})
 </script></html>

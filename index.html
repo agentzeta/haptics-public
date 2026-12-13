@@ -9,10 +9,10 @@
   <meta property="og:title" content="Soulsoothe: feel your music">
   <meta property="og:description" content="A visual demo of music becoming gentle, soothing touch.">
   <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/app.css">
+  <link rel="stylesheet" href="assets/app.css?v=20261213b">
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script type="module" src="assets/app.js"></script>
+  <script type="module" src="assets/app.js?v=20261213b"></script>
 </head>
 <body>
   <header class="top">
@@ -40,13 +40,13 @@
       <div class="controls">
         <div class="buttons">
           <button id="start" class="primary" type="button">Start demo</button>
-          <button id="tab" class="secondary" type="button">Play from a browser tab</button>
+          <button id="tab" class="share" type="button"><span class="share-title">Share audio</span><span class="share-sub">YouTube, Spotify, Apple Music or any tab</span></button>
           <button id="choose" class="secondary" type="button">Play a file</button>
           <input id="file" type="file" accept="audio/*" hidden>
           <button id="stop" class="secondary" type="button" hidden>Stop</button>
           <label class="sound"><input id="sound" type="checkbox" checked> Sound on</label>
         </div>
-        <p class="help" id="tab-help">Open YouTube, Spotify or any music in another tab, press <strong>Play from a browser tab</strong>, pick that tab in the list your browser shows, and switch on <strong>Share tab audio</strong>. Works in Chrome or Edge on a computer.</p>
+        <p class="help" id="tab-help">Play music in another tab, press <strong>Share audio</strong>, choose that tab, keep <strong>Also share tab audio</strong> switched on, then press <strong>Share</strong>. Works in Chrome, Edge and Brave on a computer. On a Mac, choose a tab rather than a window or the whole screen.</p>
         <div class="tabs" role="tablist" aria-label="Wearable">
           <button role="tab" aria-selected="true" data-view="soles" id="tab-soles">Soles</button>
           <button role="tab" aria-selected="false" data-view="wrist" id="tab-wrist">Wristband</button>
