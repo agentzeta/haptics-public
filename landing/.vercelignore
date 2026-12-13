@@ -1,0 +1,2 @@
+# Landing project ignore list (takes precedence over the repo root .vercelignore)
+README.md
