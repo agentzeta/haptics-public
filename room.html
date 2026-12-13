@@ -1,0 +1,56 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Soulsoothe · Listening room</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:radial-gradient(ellipse at 76% 41%,#473658 0,transparent 48%),radial-gradient(ellipse at 0 90%,#392733,transparent 40%),#14121f;color:#fff6ef;font:15px/1.55 system-ui;min-height:100vh;padding:0 6vw}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{height:94px;border-bottom:1px solid #ffffff21}b{font:28px Georgia;letter-spacing:-1px}b i{color:#ffba9d}a{color:inherit;text-underline-offset:5px}header a,button,.file{font:500 14px system-ui;cursor:pointer;border:1px solid #ffffff42;background:#ffffff06;padding:14px 21px;border-radius:40px;color:inherit;text-decoration:none}button:hover,a:hover,.file:hover{background:#ffffff18}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #83efda}main{display:grid;grid-template-columns:41% 59%;align-items:center;min-height:58vh;padding:4vh 0}h1{font:normal clamp(58px,6.9vw,126px)/.97 Georgia;letter-spacing:-.055em;margin:25px 0}em{color:#ffc1ab}p{color:#d2cbdc;max-width:370px;font-size:17px}small,.tag{font:11px/1.5 system-ui;letter-spacing:2px;text-transform:uppercase;color:#d2bbec}nav{justify-content:flex-start;margin:28px 0 16px;gap:9px}#play{background:#ffc1ab;color:#271a24;border:none;font-weight:bold;min-width:141px}#play:hover{background:#ffdacb}figure{margin:0;text-align:center;min-width:0}svg{width:100%;display:block}figcaption,footer,#note{font-size:13px;color:#c6bed3}article{background:#ffffff08;border:1px solid #ffffff25;border-radius:22px;padding:22px 28px;display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;gap:28px}#title{font:23px Georgia;overflow-wrap:anywhere;margin:5px 0}input{accent-color:#fbb8a3;max-width:100%}#seek{width:100%;margin:0}#volume{width:100px;vertical-align:middle}#visual{width:100%;padding:11px}#visual[aria-pressed=true]{color:#9fe7d7}footer{padding:25px 0 35px}canvas{width:100%;height:44px}#clock{font-variant-numeric:tabular-nums}footer a{color:#ffcaaf}.controls{min-width:0}
+@media(max-width:820px){main,article{grid-template-columns:1fr}header{height:76px}header a,button{font-size:13px;padding:12px 15px}main{padding:32px 0 20px}p{font-size:15px;margin-bottom:0}h1{margin:12px 0}figure{margin:0 -5vw}article{padding:18px;gap:14px}nav{margin:19px 0 10px}figcaption{font-size:12px}b{font-size:23px}}
+</style>
+<header><b><i>◎</i> soulsoothe</b><nav style="margin:0;gap:9px"><a href="./">Wearables demo</a><a href="https://haptics-beta-waitlist.vercel.app/#studios">Host a session</a></nav></header>
+<main><section><div class=tag>Studio series &nbsp; / &nbsp; 01</div><h1>Music you<br>can <em>feel.</em></h1><p>Settle into a chair. Rest your feet on a soft pad. Imagine the pulse of a song meeting you through the soles of your feet.</p>
+<nav><button id=play>▶︎ &nbsp; Listen now</button><button id=pick>＋ Your music</button><input hidden type=file accept="audio/*" id=file></nav>
+<div id=note role=status>Original soundscape · 60 sec &nbsp; / &nbsp; Visual preview only</div></section>
+<figure><svg viewBox="0 0 700 460" role=img aria-label="Illustration of a seated listening pad with two pools of light">
+<defs>
+<linearGradient id=edge x2=".9" y2=".3"><stop stop-color="#a38a9b"/><stop offset=".15" stop-color="#443750"/><stop offset=".6" stop-color="#241f35"/><stop offset=".85" stop-color="#736080"/><stop offset="1" stop-color="#332737"/></linearGradient>
+<linearGradient id=top x2=".6" y2="1"><stop stop-color="#a494ae"/><stop offset=".45" stop-color="#665777"/><stop offset="1" stop-color="#392d4a"/></linearGradient>
+<radialGradient id=glow><stop stop-color="#fff6d9"/><stop offset=".2" stop-color="#ffbc9a" stop-opacity=".96"/><stop offset=".52" stop-color="#ff8c88" stop-opacity=".44"/><stop offset="1" stop-color="#df7b95" stop-opacity="0"/></radialGradient>
+<filter id=blur x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+<pattern id=weave width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0L4 4M4 0L0 4" stroke="#ffebee" stroke-opacity=".17" stroke-width=".7"/></pattern>
+<rect id=pad width="440" height="338" x="-220" y="-169" rx="66"/>
+</defs>
+<g fill="none" stroke="#e0c4f0" stroke-width=".65" opacity=".23" id=orbit></g>
+<g transform="translate(351 222) scale(1.07 .76) rotate(-29)">
+<use href="#pad" fill="#100c1a" transform="translate(-29 60)" filter="url(#blur)"/>
+<g id=side></g><use href="#pad" fill="url(#top)" stroke="#dcc8d9" stroke-width="1.3"/><use href="#pad" fill="url(#weave)"/>
+<use href="#pad" fill="none" transform="scale(.958 .946)" stroke="#fdf1ff" stroke-opacity=".37" stroke-dasharray="3 3"/>
+<g id=lights></g><text y="140" fill="#ecddea" font-size="15" font-family="Georgia" text-anchor="middle">◎ soulsoothe</text></g></svg>
+<figcaption>Studio pad &nbsp; · &nbsp; Concept illustration &nbsp; · &nbsp; No device connected</figcaption></figure></main>
+<article><div class=controls><small id=kind>Original composition</small><div id=title>Afterglow</div><button id=reset>↺ Reset</button></div>
+<div class=controls><div class=row><span id=clock>0:00 / 1:00</span><label>Volume <input id=volume type=range value=32 aria-label=Volume></label></div><canvas width=600 height=70 aria-label="Live audio spectrum"></canvas><input type=range min=0 max=60 step=.1 value=0 id=seek aria-label="Track position"></div>
+<div><button id=visual aria-pressed=true>Light on</button><div style="text-align:center;margin-top:9px;font-size:13px"><label><input type=checkbox id=still> Reduce motion</label></div></div></article>
+<footer><span>Personal tracks play locally. No uploads or recording.</span><a href="https://haptics-beta-waitlist.vercel.app/#join">Join the listener beta</a></footer>
+<script>
+const $=s=>document.getElementById(s),el=(id,s)=>$(id).insertAdjacentHTML('beforeend',s);
+for(let i=0;i<9;i++)el('orbit','<ellipse cx="350" cy="229" rx="'+(245+i*13)+'" ry="'+(130+i*10)+'" transform="rotate(-16 350 229)"/>')
+for(let i=34;i>0;i--)el('side','<use href="#pad" transform="translate('+(-.48*i)+' '+(.87*i)+')" fill="url(#edge)"/>')
+for(let i=0;i<2;i++){el('lights','<g transform="translate('+(i?97:-97)+' -7)"><g id="lamp'+i+'"><circle r="116" fill="url(#glow)"/>'+Array.from({length:8},(_,j)=>'<circle r="'+(17+j*10)+'" fill="none" stroke="#ffdfbc" opacity="'+(.8-j*.085)+'"/>').join('')+'</g></g>')}
+let ac,gain,analysers,buf,original,src,start=0,pos=0,active=false,lit=true,version=0,busy=false;
+const player=$('play'),seek=$('seek'),ctx=document.querySelector('canvas').getContext('2d'),data=[new Uint8Array(512),new Uint8Array(512)];
+$('still').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function init(){if(!ac){ac=new AudioContext();gain=ac.createGain();gain.connect(ac.destination);$('volume').oninput=()=>gain.gain.setTargetAtTime(+$('volume').value/100,ac.currentTime,.025);$('volume').oninput();let split=ac.createChannelSplitter(2);analysers=[0,1].map(i=>{let a=ac.createAnalyser();a.fftSize=1024;a.maxDecibels=-10;a.smoothingTimeConstant=.65;split.connect(a,i);return a});gain.splitter=split}return ac.resume()}
+function compose(){let sr=24000,b=ac.createBuffer(2,sr*60,sr),notes=[146.83,220,277.18,329.63,440,554.37,659.26,880];
+for(let side=0;side<2;side++){let d=b.getChannelData(side);
+function tone(t,f,v,life){for(let j=0,k=Math.round(t*sr);j<life*sr&&k+j<d.length;j++){let x=j/sr;d[k+j]+=v*Math.sin(6.283185*f*x)*(1-Math.exp(-x*13))*Math.exp(-4*x/life)*Math.min(1,(life-x)*6)}}
+for(let n=0;n<72;n++){let t=n*.8,shift=[1,.8909,.74915,.8409][Math.floor(n/6)%4];if(n%3===0)tone(t,73.415*shift,.23,3.8);if(n%6===0)for(let f of notes.slice(0,4))tone(t,f*shift+side*.37,.092,8);tone(t+.08*side,notes[[4,2,5,3,6,2,7,5][n%8]]*shift,side===n%2?.19:.075,2.6)}
+for(let j=0;j<sr*3;j++)d[d.length-1-j]*=j/(sr*3)}return b}
+function pause(){if(active){pos=Math.min(buf.duration,ac.currentTime-start);src.onended=null;src.stop();src.disconnect()}active=false;player.textContent='▶︎  '+(pos?'Resume':'Listen now')}
+function run(){if(pos>=buf.duration)pos=0;src=ac.createBufferSource();src.buffer=buf;src.connect(gain);src.connect(gain.splitter);start=ac.currentTime-pos;active=true;src.onended=()=>{active=false;pos=0;player.textContent='▶︎  Replay'};src.start(0,pos);player.textContent='Ⅱ  Pause'}
+player.onclick=async()=>{if(active)return pause();if(busy)return;let v=++version;try{await init();if(v!==version)return;buf??=original??=compose();run()}catch{$('note').textContent='Audio unavailable. Try a recent browser.'}}
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';pause();let v=++version;busy=true;$('note').textContent='Opening your track locally…';try{if(f.size>40000000)throw Error();await init();let b=await ac.decodeAudioData(await f.arrayBuffer());if(v!==version)return;buf=b;pos=0;seek.max=b.duration;$('title').textContent=f.name;$('kind').textContent='Local track';$('note').textContent='Visual preview only · Audio stays here';run()}catch{if(v===version)$('note').textContent='Try an MP3 or WAV under 40 MB.'}finally{if(v===version)busy=false}}
+$('reset').onclick=()=>{version++;busy=false;pause();pos=0;buf=original;seek.max=60;player.textContent='▶︎  Listen now';$('title').textContent='Afterglow';$('kind').textContent='Original composition';$('note').textContent='Original soundscape · 60 sec / Visual preview only'}
+seek.oninput=()=>{let r=active;pause();pos=+seek.value;if(r)run()};
+$('visual').onclick=()=>{lit=!lit;$('visual').setAttribute('aria-pressed',lit);$('visual').textContent=lit?'Light on':'Light off'};
+const stamp=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+function draw(){let t=active?ac.currentTime-start:pos;seek.value=t;$('clock').textContent=stamp(t)+' / '+stamp(+seek.max);ctx.clearRect(0,0,600,70);
+for(let i=0;i<2;i++){let a=data[buf?.numberOfChannels===1?0:i];if(active)analysers[buf.numberOfChannels===1?0:i].getByteFrequencyData(a);let m=active?Math.pow(Math.max(...a)/255,3):.63,move=lit&&!$('still').checked&&active;let l=$('lamp'+i);l.style.opacity=lit?move?.14+.86*m:.74:0;l.setAttribute('transform','scale('+(move?.5+.65*m:.88)+')');
+for(let j=0;j<48;j++){let h=move?2+a[Math.floor(Math.pow(j/47,2)*180)]*.24:lit?3:0;ctx.fillStyle=i?'#c8b1ee':'#ffc2a4';ctx.fillRect(300+(i?1:-1)*(4+j*6),35-h/2,3,h)}}requestAnimationFrame(draw)}draw();addEventListener('pagehide',()=>{version++;busy=false;pause()})
+</script></html>
