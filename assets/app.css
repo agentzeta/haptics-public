@@ -94,3 +94,4 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 .share:hover { background: #2f2848; }
 .share-title { font-weight: 700; font-size: 15px; }
 .share-sub { font-weight: 400; font-size: 12px; opacity: .8; }
+

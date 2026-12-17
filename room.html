@@ -64,3 +64,4 @@ function draw(){let t=active?ac.currentTime-start:pos;seek.value=t;$('clock').te
 for(let i=0;i<2;i++){let a=data[!live&&buf?.numberOfChannels===1?0:i];if(active||live)analysers[!live&&buf.numberOfChannels===1?0:i].getByteFrequencyData(a);let m=(active||live)?Math.pow(Math.max(...a)/255,3):.63,move=lit&&!$('still').checked&&(active||live);let l=$('lamp'+i);l.style.opacity=lit?move?.14+.86*m:.74:0;l.setAttribute('transform','scale('+(move?.5+.65*m:.88)+')');
 for(let j=0;j<48;j++){let h=move?2+a[Math.floor(Math.pow(j/47,2)*180)]*.24:lit?3:0;ctx.fillStyle=i?'#c8b1ee':'#ffc2a4';ctx.fillRect(300+(i?1:-1)*(4+j*6),35-h/2,3,h)}}requestAnimationFrame(draw)}draw();addEventListener('pagehide',()=>{version++;busy=false;pause()})
 </script></html>
+
