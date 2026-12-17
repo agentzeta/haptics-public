@@ -1,7 +1,7 @@
-import { mountDance } from './dancers.js?v=20261217d';
-import { notes, lyrics } from './carol.js?v=20261217d';
-import { startChristmas, startDemoTrack, startFile, startTab, canShareTab, follow } from './audio.js?v=20261217d';
-import { PALETTES, buildScene, spawnWave, stepWaves } from './scene.js?v=20261217d';
+import { mountDance } from './dancers.js?v=20261217f';
+import { notes, songs } from './carol.js?v=20261217f';
+import { startChristmas, startDemoTrack, startFile, startTab, canShareTab, follow } from './audio.js?v=20261217f';
+import { PALETTES, buildScene, spawnWave, stepWaves } from './scene.js?v=20261217f';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('canvas');
@@ -140,10 +140,24 @@ const buttons = keys.map((key,index) => {
   return button;
 });
 let pressed='', until=0, lastNote, lastLight;
+let song=songs[0];
+const choices=songs.map((item,index)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=item.title;
+  button.setAttribute('aria-pressed',String(index===0));
+  button.onclick=()=>{
+    song=item;
+    choices.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    carol();
+  };
+  $('songs').append(button);
+  return button;
+});
 function updateButtons() {
   const playing = source?.position && !source.solo;
-  $('carol').textContent = playing ? '■  Stop Jingle Bells' : '▶︎  Play Jingle Bells';
-  $('replay').textContent = playing ? 'Restart Jingle Bells' : 'Jingle Bells';
+  $('carol').textContent = (playing ? '■  Stop ' : 'Play ')+song.title;
+  $('replay').textContent = (playing ? 'Restart ' : '')+song.title;
   if(!playing) {
     lastNote=undefined;
     $('verse').textContent='Your turn · Tap a bell or press 1–5';
@@ -174,7 +188,7 @@ function showCarol(now,position) {
     note=current;
     $('elapsed').style.width=(100*progress)+'%';
     if(note && note!==lastNote) {
-      $('verse').textContent=lyrics[note.line];
+      $('verse').textContent=song.lyrics[note.line];
       lastNote=note;
       if(!reducedMotion.matches) $('spark').animate([{opacity:.95},{opacity:.18}],{duration:410});
     }
@@ -187,10 +201,10 @@ function showCarol(now,position) {
   }
 }
 function carol() {
-  run(()=>startChristmas({audible:$('sound').checked,onEnded:()=>{
+  run(()=>startChristmas({song,audible:$('sound').checked,onEnded:()=>{
     stop();
     $('verse').textContent='Merry Christmas! Play it again or try your own tune.';
-  }}),'Jingle Bells',false);
+  }}),song.title,false);
 }
 $('carol').onclick=()=>source?.position && !source.solo ? stop() : carol();
 $('replay').onclick=carol;

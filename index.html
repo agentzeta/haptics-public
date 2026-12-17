@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e28">
   <title>Soulsoothe · Midnight Bells</title>
-  <meta name="description" content="Play Jingle Bells under a winter moon. Watch soles, a wristband and a headband respond to sound in this visual demo.">
+  <meta name="description" content="Four carols on a moonlit sleigh ride in StMoritz. Watch soles, a wristband and a headband respond to sound in this visual demo.">
   <meta property="og:title" content="Soulsoothe · Midnight Bells">
   <meta property="og:description" content="A visual demo of music becoming gentle, soothing touch.">
   <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/app.css?v=20261217d">
+  <link rel="stylesheet" href="assets/app.css?v=20261217f">
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script>if (location.hostname.endsWith('.vercel.app')) { const a = document.createElement('script'); a.src = '/_vercel/insights/script.js'; document.head.append(a); }</script>
-  <script type="module" src="assets/app.js?v=20261217d"></script>
-  <link rel="stylesheet" href="assets/winter.css?v=20261217d">
+  <script type="module" src="assets/app.js?v=20261217f"></script>
+  <link rel="stylesheet" href="assets/winter.css?v=20261217f">
 </head>
 <body>
   <header class="top">
@@ -25,10 +25,11 @@
     <section class="hero">
       <div class="intro">
         <p class="eyebrow">✦ &nbsp; Christmas edition · Midnight Bells</p>
-        <h1>Feel the <em>jingle.</em></h1>
-        <p class="lead">Play Jingle Bells to start the dance. Join Santa and the elves on the bells, then see how each note lights up the wearables.</p>
+        <h1>Feel the jingle <em>in StMoritz</em></h1>
+        <p class="lead">Choose a carol and follow the sleigh across the snow. Tap the bells to play along.</p>
+        <div id="songs" role="group" aria-label="Choose your carol"></div>
         <div class="hero-actions">
-          <button type="button" id="carol" class="primary">▶︎ &nbsp; Play Jingle Bells</button>
+          <button type="button" id="carol" class="primary">Play Jingle Bells</button>
           <button type="button" id="hero-start" class="ghost">Classic demo</button>
         </div>
         <div id="musicbox">
@@ -42,9 +43,9 @@
           </div>
         </div>
       </div>
-      <div class="nocturne" role="img" aria-label="Santa and two elves dancing outside a moonlit Alpine church">
+      <div class="nocturne" role="img" aria-label="Santa and two elves delivering presents by horse-drawn sleigh to a pair of reindeer beneath the moon">
         <img src="assets/midnight.jpg" alt="" width="1536" height="1024" fetchpriority="high">
-        <div id="spark"></div><div id="stars"></div><div id="cast"></div><div id="snow"></div>
+        <div id="spark"></div><div id="stars"></div><canvas id="cast" width="1500" height="1000"></canvas><div id="snow"></div>
       </div>
     </section>
 

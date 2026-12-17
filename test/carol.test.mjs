@@ -17,3 +17,19 @@ test('all melody notes can be played on the five ornaments',()=>{
   assert.equal(score.slice(0,10).map(n=>n.key).join(''),'EEEEEEEGCD');
   assert.equal(score.at(-1).key,'C');
 });
+
+import { songs } from '../assets/carol.js';
+import { route } from '../assets/dancers.js';
+test('four carols have complete scores and matching backing lengths',()=>{
+  assert.equal(new Set(songs.map(s=>s.title)).size,4);
+  for(const s of songs){
+    assert.ok(s.score.every(e=>s.lyrics[e.line] && e.length>0 && notes[e.key]));
+    if(s.chords) assert.ok(Math.abs(s.chords.split(' ').length*s.meter*s.beat+1.5-s.duration)<.01);
+  }
+});
+test('sleigh reverses only beyond the frame and returns',()=>{
+  assert.equal(route(0).dir,1);
+  assert.equal(route(20).dir,-1);
+  assert.ok(Math.abs(route(40).x-route(0).x)<.001);
+  assert.ok(route(10.39).x>1000 && route(10.41).x>1000);
+});

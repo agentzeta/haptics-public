@@ -1,6 +1,6 @@
 # Soulsoothe: public demo
  
-Midnight Bells · Santa and two elves dance under the moon.  Press Play Jingle Bells for a 32-second music box. Follow the highlighted bells or improvise with keys 1–5. Escape stops playback. The song is synthesised locally. Choose Classic demo for the original track.
+Feel the jingle in StMoritz. Choose Jingle Bells, Hallelujah (a short bell adaptation of Handel), Silent Night or Deck the Halls. Santa and the elves deliver gifts by sleigh as two reindeer nod along. Press 1–5 to play additional bells and Escape to stop. Reduced motion keeps the scene still.
 
 
 Soulsoothe turns music into gentle touch at the feet, wrist and head.
