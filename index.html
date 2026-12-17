@@ -3,43 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f3f8">
-  <title>Soulsoothe: feel your music</title>
-  <meta name="description" content="Soulsoothe turns music into gentle touch. Watch soles, a wristband and a headband respond to sound in this visual demo.">
-  <meta property="og:title" content="Soulsoothe: feel your music">
+  <meta name="theme-color" content="#062e2b">
+  <title>Soulsoothe · A Christmas music box</title>
+  <meta name="description" content="Play Jingle Bells in a Christmas snow globe. Watch soles, a wristband and a headband respond to sound in this visual demo.">
+  <meta property="og:title" content="Soulsoothe · A Christmas music box">
   <meta property="og:description" content="A visual demo of music becoming gentle, soothing touch.">
   <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/app.css?v=20261213b">
+  <link rel="stylesheet" href="assets/app.css?v=20261217c">
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js"></script>
-  <script type="module" src="assets/app.js?v=20261213b"></script>
+  <script>if (!location.hostname.endsWith('.github.io')) { const a = document.createElement('script'); a.src = '/_vercel/insights/script.js'; document.head.append(a); }</script>
+  <script type="module" src="assets/app.js?v=20261217c"></script>
+  <link rel="stylesheet" href="assets/winter.css?v=20261217c">
 </head>
 <body>
   <header class="top">
     <a class="logo" href="./" aria-label="Soulsoothe home"><img src="brand/logo.svg" alt="Soulsoothe" width="276" height="64"></a>
-    <nav class="top-nav"><a class="top-link" href="room">Listening room</a> <a class="top-link" href="#demo">Try the demo</a></nav>
+    <nav class="top-nav"><a class="top-link" href="room.html">Listening room</a> <a class="top-link" href="#demo">Wearables</a></nav>
   </header>
 
   <main>
     <section class="hero">
-      <p class="eyebrow">Wearable calm</p>
-      <h1>Feel your music.<br>Soothe your senses.</h1>
-      <p class="lead">Soulsoothe turns sound into gentle touch at your feet, wrist and head. Press <strong>Start demo</strong> to watch each wearable come alive with colour.</p>
-      <div class="hero-actions">
-        <button id="hero-start" class="primary" type="button">Start demo</button>
-        <a class="ghost" href="#how">How it works</a>
+      <div class="intro">
+        <p class="eyebrow">✦ &nbsp; Christmas edition &nbsp; · &nbsp; 01</p>
+        <h1>Feel the <em>jingle.</em></h1>
+        <p class="lead">Play Jingle Bells and watch the music light up your soles, wrist and head. Tap the bells to add your own sparkle.</p>
+        <div class="hero-actions">
+          <button type="button" id="carol" class="primary">▶︎ &nbsp; Play Jingle Bells</button>
+          <button type="button" id="hero-start" class="ghost">Classic demo</button>
+        </div>
+        <div id="musicbox">
+          <div class="line"><span id="verse">Your turn · Tap a bell or press 1–5</span><button type="button" id="mute" aria-pressed="false">Mute</button></div>
+          <div class="rail"><div id="elapsed"></div></div>
+          <div id="keys" role="group" aria-label="Play the bells"></div>
+          <div id="zones" aria-label="Sole light preview">
+            <span><i style="color:#69e4dd"></i>Heel</span>
+            <span><i style="color:#deb3ff"></i>Arch</span>
+            <span><i style="color:#ff9587"></i>Toes</span>
+          </div>
+        </div>
       </div>
+      <div class="globe" aria-hidden="true"><img src="assets/globe.svg" alt=""><div id="snow"></div><div id="spark"></div></div>
     </section>
 
     <section id="demo" class="demo" aria-labelledby="demo-title">
       <div class="demo-head">
-        <h2 id="demo-title">Live demo</h2>
+        <h2 id="demo-title">Wearable lights</h2>
         <div class="status" role="status"><span class="dot" aria-hidden="true"></span><span id="status">Ready</span></div>
       </div>
 
       <div class="controls">
         <div class="buttons">
-          <button id="start" class="primary" type="button">Start demo</button>
+          <button id="replay" class="primary" type="button">Jingle Bells</button>
+          <button id="start" class="primary" type="button">Classic demo</button>
           <button id="tab" class="share" type="button"><span class="share-title">Share audio</span><span class="share-sub">YouTube, Spotify, Apple Music or any tab</span></button>
           <button id="choose" class="secondary" type="button">Play a file</button>
           <input id="file" type="file" accept="audio/*" hidden>
@@ -94,3 +109,4 @@
   </footer>
 </body>
 </html>
+

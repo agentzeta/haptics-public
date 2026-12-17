@@ -1,5 +1,6 @@
-import { startDemoTrack, startFile, startTab, canShareTab, follow } from './audio.js?v=20261213b';
-import { PALETTES, buildScene, spawnWave, stepWaves } from './scene.js?v=20261213b';
+import { notes, lyrics } from './carol.js?v=20261217c';
+import { startChristmas, startDemoTrack, startFile, startTab, canShareTab, follow } from './audio.js?v=20261217c';
+import { PALETTES, buildScene, spawnWave, stepWaves } from './scene.js?v=20261217c';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('canvas');
@@ -45,10 +46,16 @@ function idleLevels() {
   return { left: IDLE, right: IDLE };
 }
 
+const indicators = document.querySelectorAll('#zones i');
 function tick(now) {
   const live = Boolean(source);
+  showCarol(now);
   const levels = live ? source.read() : idleLevels();
   const calm = live && mode() === 'calm';
+  ['low','mid','high'].forEach((band,i)=>{
+    const strength = Math.max(levels.left[band],levels.right[band]);
+    indicators[i].style.setProperty('--power',live ? Math.min(1,strength*[1.6,3,8][i])*(calm?.6:1) : 0);
+  });
   for (const item of handle.items) {
     let target = levels[item.side][item.band];
     if (live) target = Math.min(1, target * (item.band === 'high' ? 2.2 : item.band === 'mid' ? 1.5 : 1.15));
@@ -66,7 +73,7 @@ function tick(now) {
 }
 
 let runToken = 0;
-async function run(starter, label) {
+async function run(starter, label, scroll=true) {
   stop();
   const token = ++runToken;
   setStatus('Starting…', false);
@@ -74,8 +81,9 @@ async function run(starter, label) {
     const started = await starter();
     if (token !== runToken) { started.stop(); return; } // a newer start or a stop won the race
     source = started;
+    updateButtons();
     setStatus(typeof label === 'function' ? label(started) : label, true);
-    document.getElementById('demo').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    if (scroll) document.getElementById('demo').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   } catch (error) {
     if (token !== runToken) return;
     source = null;
@@ -89,6 +97,7 @@ function stop() {
   if (source) source.stop();
   source = null;
   setStatus('Ready', false);
+  updateButtons();
 }
 
 const startDemo = () => run(async () => startDemoTrack({ audible: $('sound').checked }), 'Demo playing');
@@ -110,12 +119,90 @@ $('file').addEventListener('change', (event) => {
 $('sound').addEventListener('change', (event) => source?.setAudible(event.target.checked));
 for (const tab of document.querySelectorAll('[role="tab"]')) tab.addEventListener('click', () => select(tab.dataset.view));
 
+const keys = Object.keys(notes);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const buttons = keys.map((key,index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = key;
+  button.setAttribute('aria-label', 'Ring '+key+' (key '+(index+1)+')');
+  button.addEventListener('click',()=>ring(key));
+  $('keys').append(button);
+  return button;
+});
+let pressed='', until=0, lastNote, lastLight;
+function updateButtons() {
+  const playing = source?.position && !source.solo;
+  $('carol').textContent = playing ? '■  Stop Jingle Bells' : '▶︎  Play Jingle Bells';
+  $('replay').textContent = playing ? 'Restart Jingle Bells' : 'Jingle Bells';
+  if(!playing) {
+    lastNote=undefined;
+    $('verse').textContent='Your turn · Tap a bell or press 1–5';
+    $('elapsed').style.width='0%';
+  }
+}
+function ring(key) {
+  if(!source?.playKey) {
+    stop();
+    try {
+      source=startChristmas({solo:true,audible:$('sound').checked});
+      setStatus('Playing your bells',true);
+    } catch { setStatus('Audio unavailable',false); return; }
+  }
+  source.playKey(key);
+  pressed=key;
+  until=performance.now()+260;
+}
+window.addEventListener('keydown',event=>{
+  if(event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.target.matches('input,textarea,select')) return;
+  if(/^[1-5]$/.test(event.key)) ring(keys[Number(event.key)-1]);
+  if(event.key==='Escape') stop();
+});
+function showCarol(now) {
+  let note;
+  if(source?.position && !source.solo) {
+    const {current,progress}=source.position();
+    note=current;
+    $('elapsed').style.width=(100*progress)+'%';
+    if(note && note!==lastNote) {
+      $('verse').textContent=lyrics[note.line];
+      lastNote=note;
+      if(!reducedMotion.matches) $('spark').animate([{opacity:.95},{opacity:.18}],{duration:410});
+    }
+  }
+  const active=now<until?pressed:note?.key;
+  if(active!==lastLight) {
+    buttons.forEach((b,i)=>b.classList.toggle('lit',keys[i]===active));
+    $('spark').style.background=['#9cf3db','#ffc884','#ff937c','#fff2ac','#b5e1ff'][keys.indexOf(active)] || '#ffdc98';
+    lastLight=active;
+  }
+}
+function carol() {
+  run(()=>startChristmas({audible:$('sound').checked,onEnded:()=>{
+    stop();
+    $('verse').textContent='Merry Christmas! Play it again or try your own tune.';
+  }}),'Jingle Bells',false);
+}
+$('carol').onclick=()=>source?.position && !source.solo ? stop() : carol();
+$('replay').onclick=carol;
+$('mute').onclick=()=>$('sound').click();
+$('sound').addEventListener('change',()=>{
+  $('mute').textContent=$('sound').checked?'Mute':'Unmute';
+  $('mute').setAttribute('aria-pressed',String(!$('sound').checked));
+});
+for(let i=0;i<54;i++){
+  const dot=document.createElement('i');
+  dot.style.cssText='left:'+((i*37)%100)+'%;animation-delay:-'+i*.76+'s;animation-duration:'+(6+i%7)+'s';
+  $('snow').append(dot);
+}
+
 const params = new URLSearchParams(location.search);
 if (['soles', 'wrist', 'head', 'all'].includes(params.get('view'))) select(params.get('view'));
-else select('soles');
+else select('all');
 frame = requestAnimationFrame(tick);
 window.addEventListener('pagehide', () => { cancelAnimationFrame(frame); stop(); });
 // Coming back with the Back button can restore a frozen page: reset it cleanly.
 window.addEventListener('pageshow', (event) => {
   if (event.persisted) { stop(); cancelAnimationFrame(frame); frame = requestAnimationFrame(tick); }
 });
+

@@ -246,3 +246,37 @@ export async function startFile(file, { audible = true, onEnded } = {}) {
     },
   };
 }
+
+
+import { arrange, beat, chime, duration, score } from './carol.js?v=20261217c';
+
+export function startChristmas({ audible=true, onEnded, solo=false }) {
+  const ctx = makeContext();
+  const bus = ctx.createGain();
+  const speakers = ctx.createGain();
+  speakers.gain.value = audible ? .72 : 0;
+  bus.connect(speakers).connect(ctx.destination);
+  const read = reader(ctx, analysers(ctx,bus));
+  const epoch = ctx.currentTime + .08;
+  let closed = false;
+  if (!solo) {
+    arrange(ctx,bus,epoch);
+    const end = ctx.createConstantSource();
+    end.offset.value = 0;
+    end.connect(bus);
+    end.onended = () => { if(!closed) onEnded(); };
+    end.start(epoch);
+    end.stop(epoch+duration);
+  }
+  return {
+    read, solo,
+    playKey: key => chime(ctx,bus,key),
+    position() {
+      const elapsed=ctx.currentTime-epoch;
+      const current=score.findLast(n=>n.at*beat<=elapsed);
+      return {current, progress:Math.max(0,Math.min(1,elapsed/duration))};
+    },
+    stop() { closed=true; ctx.close(); },
+    setAudible(on) { speakers.gain.setTargetAtTime(on?.72:0,ctx.currentTime,.012); }
+  };
+}

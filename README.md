@@ -1,4 +1,7 @@
 # Soulsoothe: public demo
+ 
+Christmas edition · Press Play Jingle Bells for a 32-second music box. Follow the highlighted bells or improvise with keys 1–5. Escape stops playback. The song is synthesised locally. Choose Classic demo for the original track.
+
 
 Soulsoothe turns music into gentle touch at the feet, wrist and head.
 This repository holds the public visual demo, a static site with no build step.
@@ -43,3 +46,4 @@ and the project root as the output directory. Set the project name to
 in private work. If it flags a word, rephrase rather than edit the check.
 
 © 2026 Soulsoothe. All rights reserved. See LICENSE.
+
