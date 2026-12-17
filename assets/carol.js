@@ -63,3 +63,71 @@ export function arrange(ctx, bus, epoch) {
 export function chime(ctx,bus,key) {
   if(Object.hasOwn(notes,key)) bell(ctx,bus,ctx.currentTime,notes[key],0);
 }
+
+// Compact bell arrangements. Pitch is measured in semitones from middle C,
+// and each duration is expressed in eighth notes.
+function piece(title, bpm, meter, rows, chords, colour) {
+  let at=0;
+  const events=[];
+  for (const [line,[,music]] of rows.entries()) {
+    for(const pair of music.split(' ')) {
+      const [pitch,eighths]=pair.split('/').map(Number);
+      if(pitch!==99) events.push({at,length:eighths/2,line,hz:261.625565*2**(pitch/12),
+        key: Object.keys(notes)[Math.round(((pitch%12+12)%12)/2.65)]});
+      at+=eighths/2;
+    }
+  }
+  return {title,beat:60/bpm,duration:at*60/bpm+1.5,score:events,lyrics:rows.map(r=>r[0]),meter,chords,colour};
+}
+const hallelujah=[
+ ['Hallelujah!','99/2 14/2 9/1 11/1 9/2'],
+ ['Hallelujah!','99/2 14/2 9/1 11/1 9/2'],
+ ['Hallelujah, hallelujah','14/1 14/1 14/1 14/1 16/1 16/1 16/1 16/1'],
+ ['Hallelujah!','18/2 16/1 14/1 16/2 99/2']
+];
+export const songs=[
+ {title:'Jingle Bells',beat,duration,score,lyrics},
+ piece('Hallelujah',106,4,[
+   ...hallelujah,...hallelujah,
+   ['For the Lord God omnipotent reigneth','9/1 9/1 14/2 14/2 13/1 11/1 9/2 7/1 6/1 4/2 2/2'],
+   ...hallelujah.slice(0,3),['Hallelujah!','18/2 16/1 13/1 14/4']
+ ],'D D DG A D D DG A D G D A DG D','brass'),
+ piece('Silent Night',86,3,[
+   ['Silent night, holy night','7/3 9/1 7/2 4/6 7/3 9/1 7/2 4/6'],
+   ['All is calm, all is bright','14/4 14/2 11/6 12/4 12/2 7/6'],
+   ['Round yon virgin, mother and child','9/4 9/2 12/3 11/1 9/2 7/3 9/1 7/2 4/6'],
+   ['Holy infant so tender and mild','9/4 9/2 12/3 11/1 9/2 7/3 9/1 7/2 4/6'],
+   ['Sleep in heavenly peace','14/4 14/2 17/3 14/1 11/2 12/6 16/6'],
+   ['Sleep in heavenly peace','12/2 7/2 4/2 7/3 5/1 2/2 0/6 99/6']
+ ],'C C C C G G C C F F C C F F C C G G C C C G C C','harp'),
+ piece('Deck the Halls',136,4,[
+   ['Deck the halls with boughs of holly','7/3 5/1 4/2 2/2 0/2 2/2 4/2 0/2'],
+   ['Fa la la la la, la la la la','2/1 4/1 5/1 2/1 4/3 2/1 0/2 -1/2 0/4'],
+   ['’Tis the season to be jolly','7/3 5/1 4/2 2/2 0/2 2/2 4/2 0/2'],
+   ['Fa la la la la, la la la la','2/1 4/1 5/1 2/1 4/3 2/1 0/2 -1/2 0/4'],
+   ['Don we now our gay apparel','2/3 4/1 5/2 2/2 4/3 5/1 7/2 2/2'],
+   ['Fa la la, la la la, la la la','4/1 6/1 7/2 9/1 11/1 12/2 11/2 9/2 7/4'],
+   ['Troll the ancient Yuletide carol','7/3 5/1 4/2 2/2 0/2 2/2 4/2 0/2'],
+   ['Fa la la la la, la la la la','9/1 9/1 9/1 9/1 7/3 5/1 4/2 2/2 0/4']
+ ],'C C GC GC C C GC GC G C D G C C F GC','dance')
+];
+export function perform(ctx,bus,epoch,song) {
+  if(song===songs[0]) return arrange(ctx,bus,epoch);
+  const {beat:b,meter,colour}=song;
+  for(const {at,length,hz} of song.score) {
+    const t=epoch+at*b;
+    bell(ctx,bus,t,hz*(colour==='brass'?1:2),.12,.9+length*b);
+    tone(ctx,bus,t,hz/2,.069,.72+length*b,-.17);
+    if(colour==='brass') tone(ctx,bus,t,hz*1.5,.04,length*b+.23,.25);
+  }
+  const chords={...harmony,D:[73.42,220,293.66,369.99],A:[110,220,277.18,329.63]};
+  song.chords.split(' ').forEach((bar,i)=>{
+    for(let j=0;j<meter;j++) {
+      const time=epoch+(i*meter+j)*b;
+      const [bass,...triad]=chords[bar[Math.floor(j*bar.length/meter)]];
+      if(j===0 || (j===2 && meter===4)) tone(ctx,bus,time,bass,.12,1.6,-.1);
+      if(colour==='harp') bell(ctx,bus,time,triad[j],-.42,2.1);
+      else triad.forEach((f,k)=>tone(ctx,bus,time+k*.012,f,.039,colour==='brass'?1.05:.58,.38-k*.4));
+    }
+  });
+}

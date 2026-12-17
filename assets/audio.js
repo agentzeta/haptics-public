@@ -248,9 +248,10 @@ export async function startFile(file, { audible = true, onEnded } = {}) {
 }
 
 
-import { arrange, beat, chime, duration, score } from './carol.js?v=20261217d';
+import { perform, chime, songs } from './carol.js?v=20261217f';
 
-export function startChristmas({ audible=true, onEnded, solo=false }) {
+export function startChristmas({ audible=true, onEnded, solo=false, song=songs[0] }) {
+  const {beat,duration,score}=song;
   const ctx = makeContext();
   const bus = ctx.createGain();
   const speakers = ctx.createGain();
@@ -260,7 +261,7 @@ export function startChristmas({ audible=true, onEnded, solo=false }) {
   const epoch = ctx.currentTime + .08;
   let closed = false;
   if (!solo) {
-    arrange(ctx,bus,epoch);
+    perform(ctx,bus,epoch,song);
     const end = ctx.createConstantSource();
     end.offset.value = 0;
     end.connect(bus);
