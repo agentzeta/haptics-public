@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#062e2b">
-  <title>Soulsoothe · A Christmas music box</title>
-  <meta name="description" content="Play Jingle Bells in a Christmas snow globe. Watch soles, a wristband and a headband respond to sound in this visual demo.">
-  <meta property="og:title" content="Soulsoothe · A Christmas music box">
+  <meta name="theme-color" content="#090e28">
+  <title>Soulsoothe · Midnight Bells</title>
+  <meta name="description" content="Play Jingle Bells under a winter moon. Watch soles, a wristband and a headband respond to sound in this visual demo.">
+  <meta property="og:title" content="Soulsoothe · Midnight Bells">
   <meta property="og:description" content="A visual demo of music becoming gentle, soothing touch.">
   <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/app.css?v=20261217c">
+  <link rel="stylesheet" href="assets/app.css?v=20261217d">
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script>if (!location.hostname.endsWith('.github.io')) { const a = document.createElement('script'); a.src = '/_vercel/insights/script.js'; document.head.append(a); }</script>
-  <script type="module" src="assets/app.js?v=20261217c"></script>
-  <link rel="stylesheet" href="assets/winter.css?v=20261217c">
+  <script>if (location.hostname.endsWith('.vercel.app')) { const a = document.createElement('script'); a.src = '/_vercel/insights/script.js'; document.head.append(a); }</script>
+  <script type="module" src="assets/app.js?v=20261217d"></script>
+  <link rel="stylesheet" href="assets/winter.css?v=20261217d">
 </head>
 <body>
   <header class="top">
@@ -24,9 +24,9 @@
   <main>
     <section class="hero">
       <div class="intro">
-        <p class="eyebrow">✦ &nbsp; Christmas edition &nbsp; · &nbsp; 01</p>
+        <p class="eyebrow">✦ &nbsp; Christmas edition · Midnight Bells</p>
         <h1>Feel the <em>jingle.</em></h1>
-        <p class="lead">Play Jingle Bells and watch the music light up your soles, wrist and head. Tap the bells to add your own sparkle.</p>
+        <p class="lead">Play Jingle Bells to start the dance. Join Santa and the elves on the bells, then see how each note lights up the wearables.</p>
         <div class="hero-actions">
           <button type="button" id="carol" class="primary">▶︎ &nbsp; Play Jingle Bells</button>
           <button type="button" id="hero-start" class="ghost">Classic demo</button>
@@ -42,7 +42,10 @@
           </div>
         </div>
       </div>
-      <div class="globe" aria-hidden="true"><img src="assets/globe.svg" alt=""><div id="snow"></div><div id="spark"></div></div>
+      <div class="nocturne" role="img" aria-label="Santa and two elves dancing outside a moonlit Alpine church">
+        <img src="assets/midnight.jpg" alt="" width="1536" height="1024" fetchpriority="high">
+        <div id="spark"></div><div id="stars"></div><div id="cast"></div><div id="snow"></div>
+      </div>
     </section>
 
     <section id="demo" class="demo" aria-labelledby="demo-title">

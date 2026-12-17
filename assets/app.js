@@ -1,6 +1,7 @@
-import { notes, lyrics } from './carol.js?v=20261217c';
-import { startChristmas, startDemoTrack, startFile, startTab, canShareTab, follow } from './audio.js?v=20261217c';
-import { PALETTES, buildScene, spawnWave, stepWaves } from './scene.js?v=20261217c';
+import { mountDance } from './dancers.js?v=20261217d';
+import { notes, lyrics } from './carol.js?v=20261217d';
+import { startChristmas, startDemoTrack, startFile, startTab, canShareTab, follow } from './audio.js?v=20261217d';
+import { PALETTES, buildScene, spawnWave, stepWaves } from './scene.js?v=20261217d';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('canvas');
@@ -46,15 +47,23 @@ function idleLevels() {
   return { left: IDLE, right: IDLE };
 }
 
+const dance = mountDance($('cast'));
+for(let i=0;i<33;i++) {
+  const star = document.createElement('i');
+  star.style.cssText='left:'+(3+i*37%94)+'%;top:'+(4+i*23%72)+'%;animation-delay:-'+i*.34+'s;width:'+(5+i%5*2)+'px';
+  $('stars').append(star);
+}
 const indicators = document.querySelectorAll('#zones i');
 function tick(now) {
   const live = Boolean(source);
-  showCarol(now);
+  const position=source?.position && !source.solo ? source.position() : null;
+  showCarol(now,position);
   const levels = live ? source.read() : idleLevels();
+  dance(now,levels,position?.beats,!live || reducedMotion.matches);
   const calm = live && mode() === 'calm';
   ['low','mid','high'].forEach((band,i)=>{
     const strength = Math.max(levels.left[band],levels.right[band]);
-    indicators[i].style.setProperty('--power',live ? Math.min(1,strength*[1.6,3,8][i])*(calm?.6:1) : 0);
+    indicators[i].style.setProperty('--power',live ? Math.min(1,strength*[1.6,3,8][i])*(calm ? .6 : 1) : 0);
   });
   for (const item of handle.items) {
     let target = levels[item.side][item.band];
@@ -158,10 +167,10 @@ window.addEventListener('keydown',event=>{
   if(/^[1-5]$/.test(event.key)) ring(keys[Number(event.key)-1]);
   if(event.key==='Escape') stop();
 });
-function showCarol(now) {
+function showCarol(now,position) {
   let note;
-  if(source?.position && !source.solo) {
-    const {current,progress}=source.position();
+  if(position) {
+    const {current,progress}=position;
     note=current;
     $('elapsed').style.width=(100*progress)+'%';
     if(note && note!==lastNote) {

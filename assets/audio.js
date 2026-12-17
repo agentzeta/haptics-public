@@ -248,7 +248,7 @@ export async function startFile(file, { audible = true, onEnded } = {}) {
 }
 
 
-import { arrange, beat, chime, duration, score } from './carol.js?v=20261217c';
+import { arrange, beat, chime, duration, score } from './carol.js?v=20261217d';
 
 export function startChristmas({ audible=true, onEnded, solo=false }) {
   const ctx = makeContext();
@@ -274,9 +274,9 @@ export function startChristmas({ audible=true, onEnded, solo=false }) {
     position() {
       const elapsed=ctx.currentTime-epoch;
       const current=score.findLast(n=>n.at*beat<=elapsed);
-      return {current, progress:Math.max(0,Math.min(1,elapsed/duration))};
+      return {current, beats:Math.max(0,elapsed/beat), progress:Math.max(0,Math.min(1,elapsed/duration))};
     },
     stop() { closed=true; ctx.close(); },
-    setAudible(on) { speakers.gain.setTargetAtTime(on?.72:0,ctx.currentTime,.012); }
+    setAudible(on) { speakers.gain.setTargetAtTime(on ? .72 : 0,ctx.currentTime,.012); }
   };
 }
